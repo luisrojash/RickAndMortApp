@@ -21,4 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "RickAndMortApp"
 include(":app")
- 
+include(":core")
+include(":core:designsystem")
+include(":core:navigation")
