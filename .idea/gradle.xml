@@ -10,6 +10,21 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/core/common" />
+            <option value="$PROJECT_DIR$/core/designsystem" />
+            <option value="$PROJECT_DIR$/core/domain" />
+            <option value="$PROJECT_DIR$/core/navigation" />
+            <option value="$PROJECT_DIR$/core/networking" />
+            <option value="$PROJECT_DIR$/features" />
+            <option value="$PROJECT_DIR$/features/character" />
+            <option value="$PROJECT_DIR$/features/character/domain" />
+            <option value="$PROJECT_DIR$/features/character/infrastructure" />
+            <option value="$PROJECT_DIR$/features/character/presentation" />
+            <option value="$PROJECT_DIR$/features/characterdetail" />
+            <option value="$PROJECT_DIR$/features/characterdetail/domain" />
+            <option value="$PROJECT_DIR$/features/characterdetail/infrastructure" />
+            <option value="$PROJECT_DIR$/features/characterdetail/presentation" />
           </set>
         </option>
       </GradleProjectSettings>
