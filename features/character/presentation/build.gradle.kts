@@ -54,7 +54,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
-    //implementation(project(":features:character:domain"))
+    implementation(project(":features:character:domain"))
     //implementation(project(":features:character:infrastructure"))
 
     implementation(libs.daggerHilt)

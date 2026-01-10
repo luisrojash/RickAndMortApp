@@ -1,18 +1,19 @@
 package com.reto.tecnico.character.presentation
 
 
-import android.content.res.Resources
 import android.util.Log
+import com.reto.tecnico.character.domain.entities.CharacterListUi
+import com.reto.tecnico.character.domain.usecase.CharacterUseCase
 import com.reto.tecnico.common.presentation.BaseViewModel
-
+import com.reto.tecnico.common.presentation.executeTask
+import com.reto.tecnico.domain.Failure
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlin.reflect.KFunction1
 
 
 @HiltViewModel
 class CharacterViewModel @Inject constructor(
-    //private val characterUseCase: CharacterUseCase,
+    private val characterUseCase: CharacterUseCase,
 ) : BaseViewModel<CharacterState, CharacterIntent, CharacterNavigate>() {
 
 
@@ -21,12 +22,11 @@ class CharacterViewModel @Inject constructor(
     override suspend fun handleIntent(intent: CharacterIntent) {}
 
     init {
-       // initService()
+        initService()
     }
 
-   /* private fun initService() {
+    private fun initService() {
         showLoadingButton()
-
         executeTask(
             onSuccess = ::onCharacterSuccess,
             onFailure = ::onCharacterError
@@ -34,11 +34,12 @@ class CharacterViewModel @Inject constructor(
             characterUseCase.invoke()
         }
     }
+
     fun onCharacterSuccess(characterListUi: CharacterListUi) {
         hideLoadingButton()
         setUiState {
             copy(
-                dragonBallList = characterListUi.characterList
+                characterList = characterListUi.characterList
             )
         }
     }
@@ -63,6 +64,6 @@ class CharacterViewModel @Inject constructor(
                 showLoadingContent = false
             )
         }
-    }*/
+    }
 
 }
