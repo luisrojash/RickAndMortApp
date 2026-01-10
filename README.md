@@ -113,6 +113,15 @@ El desarrollo del proyecto siguió una **estrategia basada en ramas por feature*
 - **Lottie Compose**
 
 ---
+## 🎥 Demo de la aplicación
+
+https://github.com/luisrojash/RickAndMortApp/blob/main/videos/SVID_20260110_050336_1.mp4
+
+https://github.com/luisrojash/RickAndMortApp/blob/main/videos/SVID_20260110_050437_1.mp4
+
+## 📦 Descargar APK
+
+[⬇️ Descargar RickAndMortyApp APK](https://github.com/luisrojash/RickAndMortApp/blob/main/videos/app-dev-debug.apk)
 
 
 ## 🧱 Estructura del proyecto
