@@ -31,3 +31,21 @@ fun MyNavHost(
         }
     }
 }
+
+
+@Composable
+fun MyNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    startDestination: String,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        modifier = modifier
+    ) {
+
+        mainGraph(navController = navController)
+
+    }
+}
