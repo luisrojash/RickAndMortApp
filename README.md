@@ -114,13 +114,6 @@ El desarrollo del proyecto siguió una **estrategia basada en ramas por feature*
 
 ---
 
-### Testing
-- **JUnit 4**
-- **AndroidX Test**
-- **Espresso**
-- Preparado para pruebas de UI con Compose
-
----
 
 ## 🧱 Estructura del proyecto
 
