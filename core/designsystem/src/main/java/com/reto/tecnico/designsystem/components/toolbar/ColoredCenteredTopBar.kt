@@ -36,7 +36,7 @@ fun ColoredCenteredTopBar(
             }
         },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = Color(0xFF1976D2)
+            containerColor = Color.Red
         )
     )
 }

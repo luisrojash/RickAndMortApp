@@ -66,7 +66,6 @@ dependencies {
 
     implementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.tooling)
-    //debugImplementation(libs.ui.tooling.preview)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -77,6 +76,5 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.ui.graphics)
-   // implementation(libs.androidx.lifecycle.runtime.compose.android)
     implementation(libs.coil.compose)
 }

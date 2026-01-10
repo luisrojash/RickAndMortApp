@@ -70,7 +70,7 @@ fun CharacterContentScreen(
     Scaffold(
         topBar = {
             ColoredCenteredTopBar(
-                title = "Mis Lisstado",
+                title = "My List",
                 onBack = {}
             )
         }
@@ -79,7 +79,7 @@ fun CharacterContentScreen(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp)
+                    .padding(8.dp)
             ) {
                 items(state.characterList) { character ->
                     CharacterItem(character = character, onClickItem = { data ->

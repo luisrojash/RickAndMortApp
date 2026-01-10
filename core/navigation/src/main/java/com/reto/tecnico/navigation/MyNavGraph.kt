@@ -5,6 +5,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navigation
 import com.reto.tecnico.character.presentation.navigation.CharacterNavigation
 import com.reto.tecnico.character.presentation.navigation.characterScreen
+import com.reto.tecnico.characterdetail.presentation.navigate.CharacterDetailNavigation
+import com.reto.tecnico.characterdetail.presentation.navigate.characterDetailScreen
 
 fun NavGraphBuilder.mainGraph(navController: NavController) {
     navigation(
@@ -13,16 +15,16 @@ fun NavGraphBuilder.mainGraph(navController: NavController) {
     ) {
         characterScreen(
             navigateDetailCharacter = {
-                /*navController.navigate(
+                navController.navigate(
                     CharacterDetailNavigation.getRouteToNavigate(it)
-                )*/
+                )
             }
         )
 
-        /*characterDetailScreen(
+        characterDetailScreen(
             onBackPressed = {
+                navController.popBackStack()
             }
-        )*/
-
+        )
     }
 }

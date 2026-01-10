@@ -51,6 +51,7 @@ android {
 
 dependencies {
     implementation(project(":features:character:presentation"))
+    implementation(project(":features:characterdetail:presentation"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
