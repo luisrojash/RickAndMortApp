@@ -5,6 +5,7 @@ import android.util.Log
 import com.reto.tecnico.character.domain.entities.CharacterListUi
 import com.reto.tecnico.character.domain.usecase.CharacterUseCase
 import com.reto.tecnico.common.presentation.BaseViewModel
+import com.reto.tecnico.common.presentation.ErrorState
 import com.reto.tecnico.common.presentation.executeTask
 import com.reto.tecnico.domain.Failure
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -47,7 +48,11 @@ class CharacterViewModel @Inject constructor(
 
     private fun onCharacterError(failure: Failure) {
         hideLoadingButton()
-        Log.i("CharacterViewModel", "$failure")
+        setErrorState(
+            error = ErrorState.Dialog(
+                title = "En estos momentos , no estamos disponibles"
+            )
+        )
     }
 
     private fun showLoadingButton() {

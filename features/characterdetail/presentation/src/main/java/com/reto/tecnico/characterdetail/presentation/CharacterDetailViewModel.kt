@@ -3,6 +3,7 @@ package com.reto.tecnico.characterdetail.presentation
 import androidx.lifecycle.SavedStateHandle
 import com.reto.tecnico.characterdetail.domain.usecase.CharacterDetailUseCase
 import com.reto.tecnico.common.presentation.BaseViewModel
+import com.reto.tecnico.common.presentation.ErrorState
 import com.reto.tecnico.common.presentation.executeTask
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -47,6 +48,11 @@ class CharacterDetailViewModel @Inject constructor(
             },
             onFailure = {
                 hideLoadingButton()
+                setErrorState(
+                    error = ErrorState.Dialog(
+                        title = "En estos momentos , no estamos disponibles"
+                    )
+                )
             }
         ) {
             characterDetailUseCase.invoke(userId)
