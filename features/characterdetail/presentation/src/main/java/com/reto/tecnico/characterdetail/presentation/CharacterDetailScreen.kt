@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.rememberAsyncImagePainter
 import com.reto.tecnico.characterdetail.presentation.component.CharacterInfoItem
+import com.reto.tecnico.common.presentation.ErrorState
 import com.reto.tecnico.designsystem.BaseScreen
 import com.reto.tecnico.designsystem.components.toolbar.ColoredCenteredTopBar
 
@@ -31,7 +32,7 @@ import com.reto.tecnico.designsystem.components.toolbar.ColoredCenteredTopBar
 fun CharacterDetailScreen(onBackPressed: () -> Unit) {
     val viewModel: CharacterDetailViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsState()
-
+    val errorState by viewModel.errorState.collectAsState(initial = ErrorState.None)
     LaunchedEffect(viewModel.navigation) {
         viewModel.navigation.collect {
             when (it) {
@@ -48,10 +49,10 @@ fun CharacterDetailScreen(onBackPressed: () -> Unit) {
     )
 
 
-    BaseScreen(progress = state.showLoadingContent, errorState = state.errorState, onDismiss = {
+    BaseScreen(progress = state.showLoadingContent, errorState = errorState, onDismiss = {
         viewModel.hideDialog()
     }, onButtonClick = { _ ->
-        viewModel.hideDialog()
+        onBackPressed()
     })
 }
 
@@ -107,24 +108,10 @@ fun CharacterDetailContent(
 
                     CharacterInfoItem(label = "ID", value = character?.id.toString())
                     CharacterInfoItem(label = "Species", value = character?.species.orEmpty())
-                    /* CharacterInfoItem(label = "Max Ki", value = character?.maxKi.orEmpty())
-                     CharacterInfoItem(label = "Race", value = character?.race.orEmpty())*/
+
                     CharacterInfoItem(label = "Gender", value = character?.gender.orEmpty())
 
                     Spacer(modifier = Modifier.height(16.dp))
-
-                    Text(
-                        text = "Description",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold
-                    )
-
-                    /*Text(
-                        text = character?.description.orEmpty(),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Justify,
-                        modifier = Modifier.padding(top = 8.dp, bottom = 32.dp)
-                    )*/
                 }
             }
         }

@@ -37,7 +37,7 @@ fun ButtonPrimary(
 ) {
 
     val myButtonColors = ButtonDefaults.buttonColors(
-        containerColor = Primary,
+        containerColor = Color.Red,
         contentColor = Color.White,
         disabledContainerColor = ButtonDisable,
         disabledContentColor = TextColorGray

@@ -22,6 +22,7 @@ class CharacterDetailViewModel @Inject constructor(
             is CharacterDetailIntent.GotoPassingArguments -> {
                 initPassingData()
             }
+
             is CharacterDetailIntent.OnBackPressed -> {
                 goNavigation(CharacterDetailNavigate.OnBackPressed)
             }
@@ -40,17 +41,21 @@ class CharacterDetailViewModel @Inject constructor(
         executeTask(
             onSuccess = {
                 hideLoadingButton()
-                setUiState {
-                    copy(
-                        characterDetail = it
-                    )
-                }
+                 setUiState {
+                     copy(
+                         characterDetail = it
+                     )
+                 }
             },
             onFailure = {
                 hideLoadingButton()
                 setErrorState(
                     error = ErrorState.Dialog(
-                        title = "En estos momentos , no estamos disponibles"
+                        title = "En estos momentos , no estamos disponibles",
+                        actionCode = "ACEPTAR",
+                        doOnAction = {
+                            goNavigation(CharacterDetailNavigate.OnBackPressed)
+                        }
                     )
                 )
             }

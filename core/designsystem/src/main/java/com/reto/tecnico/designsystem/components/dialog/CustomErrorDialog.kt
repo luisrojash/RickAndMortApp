@@ -82,7 +82,7 @@ fun CustomErrorDialog(
                             contentAlignment = Alignment.Center,
                         ) {
                             Image(
-                                painter = painterResource(id = icon),
+                                painter = painterResource(id =  R.drawable.ic_warning),
                                 contentDescription = null,
                                 modifier = Modifier
                             )
