@@ -49,6 +49,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:common"))
+    implementation(project(":core:domain"))
     //implementation(libs.coroutines.android)
    // implementation(libs.androidx.lifecycle.viewmodel.ktx)
 
@@ -68,4 +70,5 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.material3)
+    implementation(libs.lotieCompose)
 }

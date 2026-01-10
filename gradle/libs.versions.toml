@@ -37,7 +37,7 @@ androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", versi
 androidx-compose-navigation = { group = "androidx.navigation", name = "navigation-compose", version = "2.7.7" }
 androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
-
+lotieCompose= { group = "com.airbnb.android", name = "lottie-compose", version = "6.0.1" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
