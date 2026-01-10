@@ -117,7 +117,7 @@ El desarrollo del proyecto siguió una **estrategia basada en ramas por feature*
 
 ## 🧱 Estructura del proyecto
 
-### Core Modules
+### Core Modules || Feature Modules
 ```text
 :core
  ├── common          -> utilidades compartidas (coroutines, dispatchers)
