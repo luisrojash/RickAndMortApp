@@ -11,6 +11,7 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Singleton
 
@@ -19,42 +20,40 @@ import javax.inject.Singleton
 object NetworkingModule {
 
 
-    @Named("baseUrl")
+    @Provides
+    fun provideBaseUrl(): String =
+        "https://rickandmortyapi.com/api/"
+
     @Provides
     @Singleton
-    fun provideBaseUrl(): String = "https://rickandmortyapi.com/api/"
-
-
-    @Provides
     fun provideRetrofit(
-        @Named("baseUrl") baseUrl: String,
+        baseUrl: String,
         okHttpClient: OkHttpClient,
     ): Retrofit =
         Retrofit.Builder()
-            .client(okHttpClient)
             .baseUrl(baseUrl)
+            .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 
-
+    @Provides
+    @Singleton
     fun provideOkHttpClient(
         @ApplicationContext context: Context,
         httpLoggingInterceptor: HttpLoggingInterceptor,
-        @Named("baseUrl") baseUrl: String,
     ): OkHttpClient =
-        OkHttpClient.Builder().apply {
-            connectTimeout(300, java.util.concurrent.TimeUnit.SECONDS)
-            readTimeout(300, java.util.concurrent.TimeUnit.SECONDS)
-            writeTimeout(300, java.util.concurrent.TimeUnit.SECONDS)
-            addInterceptor(httpLoggingInterceptor)
-            addInterceptor(ChuckerInterceptor.Builder(context).build())
-        }.build()
+        OkHttpClient.Builder()
+            .connectTimeout(300, TimeUnit.SECONDS)
+            .readTimeout(300, TimeUnit.SECONDS)
+            .writeTimeout(300, TimeUnit.SECONDS)
+            .addInterceptor(httpLoggingInterceptor)
+            .addInterceptor(ChuckerInterceptor.Builder(context).build())
+            .build()
 
-    @Singleton
     @Provides
-    fun providesHttpLoggingInterceptor() = HttpLoggingInterceptor()
-        .apply {
+    @Singleton
+    fun providesHttpLoggingInterceptor(): HttpLoggingInterceptor =
+        HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
         }
-
 }

@@ -34,6 +34,16 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+    flavorDimensions.add("type")
+
+    productFlavors {
+        create("dev") {
+        }
+        create("qa") {
+        }
+        create("prod") {
+        }
+    }
 }
 
 dependencies {

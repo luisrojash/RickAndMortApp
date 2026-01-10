@@ -52,7 +52,7 @@ fun CharacterItem(character: CharacterUi, onClickItem: (CharacterUi) -> Unit) {
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
-                Text(text = "Ki: ${character.ki}")
+                Text(text = "species: ${character.species}")
                 Text(text = "Gender: ${character.gender}")
             }
         }
@@ -68,7 +68,7 @@ fun CharacterScreenPreview() {
                 id = "1",
                 image = "",
                 name = "Ejemplo 1",
-                ki = "zasd",
+                species = "zasd",
                 gender = "saasdad"
             ),
         onClickItem = {

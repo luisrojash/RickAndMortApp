@@ -103,7 +103,7 @@ fun CharacterScreenPreview() {
                     id = "1",
                     image = "",
                     name = "Ejemplo 1",
-                    ki = "zasd",
+                    species = "zasd",
                     gender = "saasdad"
                 )
             )
@@ -113,5 +113,3 @@ fun CharacterScreenPreview() {
         }
     )
 }
-
-
