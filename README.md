@@ -117,8 +117,6 @@ El desarrollo del proyecto siguió una **estrategia basada en ramas por feature*
 
 ## 🧱 Estructura del proyecto
 
-El proyecto está dividido en **Core Modules** y **Feature Modules**.
-
 ### Core Modules
 ```text
 :core
@@ -128,8 +126,6 @@ El proyecto está dividido en **Core Modules** y **Feature Modules**.
  ├── navigation      -> navegación centralizada con Compose
  └── domain          -> contratos y lógica base
 
-### Core Modules
-```text
 :features
  ├── character
  │   ├── domain
