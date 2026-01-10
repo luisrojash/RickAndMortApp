@@ -127,3 +127,17 @@ El proyecto está dividido en **Core Modules** y **Feature Modules**.
  ├── networking      -> configuración Retrofit / OkHttp
  ├── navigation      -> navegación centralizada con Compose
  └── domain          -> contratos y lógica base
+
+### Core Modules
+```text
+:features
+ ├── character
+ │   ├── domain
+ │   ├── infrastructure
+ │   └── presentation
+ │
+ └── characterdetail
+     ├── domain
+     ├── infrastructure
+     └── presentation
+
