@@ -36,13 +36,20 @@ android {
     }
     flavorDimensions.add("type")
 
+    val stringType = "String"
     productFlavors {
         create("dev") {
+            buildConfigField(stringType, "BASE_URL", properties["URL_BASE_DEV"].toString())
         }
         create("qa") {
+            buildConfigField(stringType, "BASE_URL", properties["URL_BASE_QA"].toString())
         }
         create("prod") {
+            buildConfigField(stringType, "BASE_URL", properties["URL_BASE_PROD"].toString())
         }
+    }
+    buildFeatures {
+        buildConfig = true
     }
 }
 
@@ -56,7 +63,6 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     debugImplementation(libs.chuckerteam.debug)
-    //releaseImplementation(libs.chuckerteam.release)
     implementation(libs.squareupRetrofit)
     implementation(libs.squareupRetrofitGson)
     implementation(libs.squareupOkhttpLoggingInterceptor)

@@ -2,6 +2,7 @@ package com.reto.tecnico.networking.di
 
 import android.content.Context
 import com.chuckerteam.chucker.api.ChuckerInterceptor
+import com.reto.tecnico.networking.BuildConfig
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,8 +22,7 @@ object NetworkingModule {
 
 
     @Provides
-    fun provideBaseUrl(): String =
-        "https://rickandmortyapi.com/api/"
+    fun provideBaseUrl(): String = BuildConfig.BASE_URL
 
     @Provides
     @Singleton
